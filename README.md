@@ -83,7 +83,7 @@ Full reports: [held-out real slabs](eval/REPORT_ngc_heldout.md) and [synthetic a
 
 The first run on real photos (427 slabs) approved only **29.7%** of correct orders. It was safe, with no false matches, but not useful: the reader had been built from three real labels and synthetic ones. Real labels showed longer barcode layouts, series names between the mint mark and the denomination, grades below XF, and cert numbers cut off at the edge. Those were fixed against a development split, and the held-out slabs measured the result.
 
-The held-out photos come from [Coins_NGC](https://universe.roboflow.com/vinayak-shanawad-j1grh/coins_ngc-dkotc) by Vinayak Shanawad (Roboflow Universe, CC BY 4.0; the uploader's rights are unverified). They are not redistributed here. Their labels were read by vision models, not checked by a person.
+The held-out photos come from [Coins_NGC](https://universe.roboflow.com/vinayak-shanawad-j1grh/coins_ngc-dkotc) by Vinayak Shanawad (Roboflow Universe, CC BY 4.0; the uploader's rights are unverified). They are not redistributed here. Their labels were read by vision models, not checked by a person; the slabs' own barcodes confirm cert and grade on 79 of the 93 and contradict none.
 
 ### Phone-style robustness and where it fails
 

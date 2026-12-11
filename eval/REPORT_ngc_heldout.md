@@ -2,7 +2,7 @@
 
 **Data.** [Coins_NGC](https://universe.roboflow.com/vinayak-shanawad-j1grh/coins_ngc-dkotc) by Vinayak Shanawad on Roboflow Universe, licensed CC BY 4.0. The uploader's right to the photos has not been verified. The photos and labels are not redistributed here.
 
-**Labels.** Read from each photo by two separate passes of a vision model (Gemini), with disagreements settled by another (Claude). They have not been checked by a person.
+**Labels.** Read from each photo by two separate passes of a vision model (Gemini), with disagreements settled by another (Claude). They have not been checked by a person. As a separate check that uses no model, the cert and grade labels were compared with each slab's own barcode: 79 of the 93 agree, none disagree, and 14 had no barcode that decoded. Year, mint mark and denomination rest on the models alone.
 
 **Split.** Slabs were assigned to development or test by a hash of grader and cert before the reader was changed. One test slab turned out to have a second photo on the development side (that photo's first-pass label was wrong), so it is excluded, leaving 93.
 
