@@ -6,6 +6,14 @@ A seller photographs the slab (front, back, label). The label is read two indepe
 
 > Demo with fake accounts and public or synthetic photos. Not affiliated with any grading service or marketplace.
 
+![A wrong coin is flagged field by field before it can be sealed](media/mismatch.jpg)
+
+| Unsure reading goes to a person | Sealed packing slip | Re-checked on arrival |
+|---|---|---|
+| ![Review verdict](media/review.jpg) | ![Packing slip with QR code](media/packing-slip.jpg) | ![Intake comparison](media/intake.jpg) |
+
+Coin photos in the screenshots: Bruxton, Wikimedia Commons (public domain / CC0). The review example uses a simulated phone photo.
+
 ## What this does and does not prove
 
 - **It catches honest mix-ups before shipping** (wrong coin picked, wrong cert typed, grade misread).
