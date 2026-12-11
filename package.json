@@ -1,0 +1,18 @@
+{
+  "name": "preship-match-check",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "db:start": "scripts/db.sh start",
+    "db:stop": "scripts/db.sh stop",
+    "db:migrate": "pnpm --dir db migrate",
+    "synth": "worker/.venv/bin/python -m preship.synth --n 600 --out data/synthetic --seed 1",
+    "eval": "worker/.venv/bin/python eval/run_reader.py --dataset data/commons --dataset data/synthetic && node eval/score.ts",
+    "eval:score": "node eval/score.ts",
+    "test": "pnpm --dir matcher test && pnpm --dir db test && worker/.venv/bin/python -m pytest worker/tests -q && pnpm eval:test",
+    "seed": "node db/scripts/seed.ts",
+    "phone": "worker/.venv/bin/python -m preship.phone --dataset data/commons --out data/commons_phone --variants 4 --seed 1",
+    "eval:full": "worker/.venv/bin/python eval/run_reader.py --dataset data/commons --dataset data/synthetic --dataset data/commons_phone --out eval/out/readings_full.json && node eval/score.ts eval/out/readings_full.json eval/REPORT_full.md",
+    "eval:test": "node --test eval/strata.test.ts && worker/.venv/bin/python -m pytest eval/qc eval/test_import_coco.py -q"
+  }
+}

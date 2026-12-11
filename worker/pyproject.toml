@@ -1,0 +1,26 @@
+[project]
+name = "preship"
+version = "0.1.0"
+description = "Slab label reader and field matcher for the pre-ship match check"
+requires-python = ">=3.11"
+dependencies = [
+  "numpy>=1.26",
+  "opencv-python-headless>=4.9",
+  "pillow>=10",
+  "pytesseract>=0.3.10",
+  "pyzbar>=0.1.9",
+  "pydantic>=2.6",
+  "psycopg[binary]>=3.1",
+  "python-barcode>=0.15",
+  "pyobjc-framework-Vision>=10; sys_platform == 'darwin'",
+]
+
+[project.optional-dependencies]
+model = ["anthropic>=0.40"]
+dev = ["pytest>=8"]
+
+[tool.setuptools.packages.find]
+include = ["preship*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

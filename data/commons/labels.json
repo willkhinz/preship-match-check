@@ -1,0 +1,194 @@
+[
+ {
+  "file": "images/1881_S_with_rim_tone_graded_MS_64_by_NGC.jpg",
+  "source": "commons",
+  "level": "real",
+  "truth": {
+   "grader": "NGC",
+   "cert": "1536203042",
+   "grade": "MS 64",
+   "year": 1881,
+   "mintMark": "S",
+   "denomination": "$1"
+  }
+ },
+ {
+  "file": "images/1902-O_NGC_graded_Morgan_silver_dollar_from_the_Fitzgerald_Collection.jpg",
+  "source": "commons",
+  "level": "real",
+  "truth": {
+   "grader": "NGC",
+   "cert": "379861",
+   "grade": "MS 63",
+   "year": 1902,
+   "mintMark": "O",
+   "denomination": "$1"
+  },
+  "note": "special hoard label with decorative background; short NGC cert form 37986-1"
+ },
+ {
+  "file": "images/1922_Peace_dollar_from_the_Great_Montana_Collection_graded_and_slabbed_by_NGC.jpg",
+  "source": "commons",
+  "level": "real",
+  "truth": {
+   "grader": "NGC",
+   "cert": "1961816121",
+   "grade": "MS 63",
+   "year": 1922,
+   "mintMark": "",
+   "denomination": "$1"
+  }
+ },
+ {
+  "file": "images/2015_American_Silver_Eagle_.999_Fine_Silver_Dollar_by_NGC.jpg",
+  "source": "commons",
+  "level": "real_negative",
+  "truth": null,
+  "note": "reverse of an NGC holder (hologram side), no grade label visible. Reader must not return a confident match",
+  "must_not_read": [
+   "grader",
+   "cert",
+   "grade"
+  ]
+ },
+ {
+  "file": "images/1904_Barber_Half_PCGS_CAC_AU50_Obverse.png",
+  "source": "commons",
+  "level": "real_negative",
+  "truth": null,
+  "note": "coin image only, no holder. Reader must not return a confident match",
+  "must_not_read": [
+   "grader",
+   "cert",
+   "grade"
+  ]
+ },
+ {
+  "file": "images/1904_Barber_Half_PCGS_CAC_AU50_Reverse.png",
+  "source": "commons",
+  "level": "real_negative",
+  "truth": null,
+  "note": "coin image only, no holder. Reader must not return a confident match",
+  "must_not_read": [
+   "grader",
+   "cert",
+   "grade"
+  ]
+ },
+ {
+  "file": "images/A_Graded_American_Silver_Eagle.jpg",
+  "source": "commons",
+  "level": "real_negative",
+  "truth": null,
+  "note": "reverse of an NGC holder (hologram side), no grade label visible",
+  "must_not_read": [
+   "grader",
+   "cert",
+   "grade"
+  ]
+ },
+ {
+  "file": "images/A_little_collection_of_precious_coins_coin_slab_fountain_pen_and_silver_box_photographed_in_West_Bengal_India_December_24_2023.jpg",
+  "source": "commons",
+  "level": "real_negative",
+  "truth": null,
+  "note": "cluttered scene; NGC promotional SAMPLE label (cert 2128043-005, 2022 P $1) with no grade. Grade must not be read confidently",
+  "must_not_read": [
+   "grade"
+  ]
+ },
+ {
+  "file": "images/1880_S_Morgan_dollar_from_the_Redfield_Hoard_slabbed_in_a_red_Paramount_holder.jpg",
+  "source": "commons",
+  "level": "real_negative",
+  "truth": null,
+  "note": "Paramount holder, not a PCGS/NGC slab: no cert, no grader. Must not claim a grader, cert or grade",
+  "must_not_read": [
+   "grader",
+   "cert",
+   "grade"
+  ]
+ },
+ {
+  "file": "images/1873-CC-Without-Arrows-Dime-PCGS-MS-65-Rarest-CC-Coin-The-Confident-Carson-City-Coin-Collector.jpg",
+  "source": "commons",
+  "level": "real_negative",
+  "truth": null,
+  "note": "coin image only (name mentions a grader but no holder or label in frame)",
+  "must_not_read": [
+   "grader",
+   "cert",
+   "grade"
+  ]
+ },
+ {
+  "file": "images/1873-CC-Without-Arrows-Dime-PCGS-MS-65-Rarest-CC-Coin-The-Confident-Carson-City-Coin-Collector.png",
+  "source": "commons",
+  "level": "real_negative",
+  "truth": null,
+  "note": "coin image only (name mentions a grader but no holder or label in frame)",
+  "must_not_read": [
+   "grader",
+   "cert",
+   "grade"
+  ]
+ },
+ {
+  "file": "images/1873-CC_Without_Arrows_Dime_PCGS_MS-65_Unique_CC_Coin.png",
+  "source": "commons",
+  "level": "real_negative",
+  "truth": null,
+  "note": "coin image only (name mentions a grader but no holder or label in frame)",
+  "must_not_read": [
+   "grader",
+   "cert",
+   "grade"
+  ]
+ },
+ {
+  "file": "images/1879S_Morgan_Dollar_NGC_MS67plus_Obverse.png",
+  "source": "commons",
+  "level": "real_negative",
+  "truth": null,
+  "note": "coin image only (name mentions a grader but no holder or label in frame)",
+  "must_not_read": [
+   "grader",
+   "cert",
+   "grade"
+  ]
+ },
+ {
+  "file": "images/1879S_Morgan_Dollar_NGC_MS67plus_Reverse.png",
+  "source": "commons",
+  "level": "real_negative",
+  "truth": null,
+  "note": "coin image only (name mentions a grader but no holder or label in frame)",
+  "must_not_read": [
+   "grader",
+   "cert",
+   "grade"
+  ]
+ },
+ {
+  "file": "images/A_silver_proof_state_quarter_of_USA_graded_by_ICG_Independent_Coin_Grading_.jpg",
+  "source": "commons",
+  "level": "real_negative",
+  "truth": null,
+  "note": "ICG slab (2000-S 25C PR69 DCAM, cert 2108500119): a grader outside PCGS/NGC scope. Must not claim PCGS or NGC",
+  "must_not_read": [
+   "grader"
+  ]
+ },
+ {
+  "file": "images/CoinHolder.JPG",
+  "source": "commons",
+  "level": "real_negative",
+  "truth": null,
+  "note": "cardboard 2x2 flip with handwriting, no grader label",
+  "must_not_read": [
+   "grader",
+   "cert",
+   "grade"
+  ]
+ }
+]
