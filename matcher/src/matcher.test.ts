@@ -32,7 +32,7 @@ describe("verdict rules (v1)", () => {
   it("matches when every field agrees at high confidence", () => {
     const r = matchOrder(order, good());
     expect(r.verdict).toBe("match");
-    expect(r.ruleVersion).toBe(1);
+    expect(r.ruleVersion).toBe(2);
   });
 
   it("flags a confident disagreement as mismatch", () => {
@@ -142,5 +142,36 @@ describe("normalisation", () => {
     expect(ok.verdict).toBe("match");
     const bad = matchOrder(o, good({ mintMark: { value: "W", confidence: 0.9 } }));
     expect(bad.verdict).toBe("mismatch");
+  });
+});
+
+describe("orders that name no cert", () => {
+  const anyCert: Expected = { ...order, cert: null };
+  const certField = (e: Expected, over: Reading = {}) => matchOrder(e, good(over)).fields.find((f) => f.field === "cert")!;
+
+  it("accepts and records a confidently read cert", () => {
+    expect(matchOrder(anyCert, good()).verdict).toBe("match");
+    expect(certField(anyCert)).toMatchObject({ expected: "any", read: "12345678" });
+  });
+
+  it("still needs the cert to be read well enough to record", () => {
+    expect(matchOrder(anyCert, good({ cert: { value: "12345678", confidence: 0.4 } })).verdict).toBe("review");
+    expect(matchOrder(anyCert, good({ cert: { value: null, confidence: 0 } })).verdict).toBe("review");
+    expect(matchOrder(anyCert, good({ cert: { value: "123", confidence: 0.99 } })).verdict).toBe("review");
+  });
+
+  it("still catches every other wrong field", () => {
+    expect(matchOrder(anyCert, good({ grade: { value: "MS 69", confidence: 0.97 } })).verdict).toBe("mismatch");
+  });
+
+  it("at intake, a different slab of the same coin and grade is a mismatch", () => {
+    const sealed: Expected = { ...order, cert: "12345678", certFromSeal: true };
+    const r = matchOrder(sealed, good({ cert: { value: "87654321", confidence: 0.97 } }));
+    expect(r.verdict).toBe("mismatch");
+    expect(r.fields.find((f) => f.field === "cert")!.reason).toContain("sealed record says");
+  });
+
+  it("at intake, sends it to a person when nothing was recorded at sealing", () => {
+    expect(matchOrder({ ...anyCert, certNotRecorded: true }, good()).verdict).toBe("review");
   });
 });

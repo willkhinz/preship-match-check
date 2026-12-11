@@ -20,7 +20,7 @@ const NewOrder = z.object({
   catalogItemId: z.string().uuid(),
   grader: z.enum(["PCGS", "NGC"]),
   grade: z.string().regex(/^(MS|PF|AU|XF) \d{2}$/, "e.g. MS 70"),
-  cert: z.string().regex(/^\d{6,10}$/, "digits only, 6 to 10"),
+  cert: z.string().regex(/^\d{6,10}$/, "digits only, 6 to 10").nullish(),
   priceCents: z.number().int().min(0).max(100_000_000),
 });
 
@@ -31,7 +31,7 @@ export const POST = route(async (req: Request) => {
     const r = await c.query(
       `insert into sell_orders (seller_id, catalog_item_id, expected_grader, expected_grade, expected_cert, price_cents)
        values ($1, $2, $3, $4, $5, $6) returning id`,
-      [s.userId, o.catalogItemId, o.grader, o.grade, o.cert, o.priceCents]);
+      [s.userId, o.catalogItemId, o.grader, o.grade, o.cert ?? null, o.priceCents]);
     await c.query("insert into audit_events (actor_id, action, entity, entity_id, data) values ($1, 'order.created', 'sell_order', $2, '{}')", [s.userId, r.rows[0].id]);
     return r.rows[0].id as string;
   });

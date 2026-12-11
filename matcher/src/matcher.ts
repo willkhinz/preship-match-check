@@ -1,5 +1,5 @@
 /**
- * Field matcher, rule version 1.
+ * Field matcher, rule version 2.
  *
  * Plain rules, no model, so every verdict can be explained field by field.
  *
@@ -8,12 +8,15 @@
  *      threshold (or has an invalid format) -> review.
  *   3. Otherwise -> match.
  *
+ * Version 2: an order may name no cert (it sells a coin and grade, not one slab). The cert is
+ * then recorded before shipping, and intake checks the arriving slab against that record.
+ *
  * The costly error is a false match (a wrong coin passes), so a disagreement
  * between the two readers must arrive here as LOW confidence, never as a
  * confident wrong value. That is the reconcile step's job (worker/preship).
  */
 
-export const RULE_VERSION = 1;
+export const RULE_VERSION = 2;
 
 /** Confidence at or above which a read value is trusted enough to call a mismatch. */
 export const MISMATCH_MIN_CONF = 0.85;
@@ -49,7 +52,12 @@ export type Reading = Partial<Record<FieldName, ReadField>>;
 /** What the seller said they are sending. */
 export interface Expected {
   grader: "PCGS" | "NGC";
-  cert: string;
+  /** null or "" means the order accepts any cert; the one read is recorded. */
+  cert: string | null;
+  /** Intake only: `cert` is the one recorded when the package was sealed. */
+  certFromSeal?: boolean;
+  /** Intake only: the order names no cert and none was recorded at sealing, so a person must look. */
+  certNotRecorded?: boolean;
   /** Prefix + number, e.g. "MS 70", "PF 69". */
   grade: string;
   year: number;
@@ -190,14 +198,26 @@ export function compareField(
   }
 
   const got = readNormalised(field, r.value, expected);
+  const anyCert = field === "cert" && !exp;
+  const says = field === "cert" && expected.certFromSeal ? "sealed record says" : "order says";
   const base = {
-    field, expected: display(field, exp), read: display(field, got),
+    field, expected: anyCert ? "any" : display(field, exp), read: display(field, got),
     confidence: r.confidence,
   };
 
+  if (anyCert) {
+    const grader = normGrader(reading.grader?.value ?? expected.grader);
+    if (expected.certNotRecorded) return { ...base, status: "review", reason: "no cert was recorded at sealing" };
+    if (!certFormatOk(grader, got)) return { ...base, status: "review", reason: `cert format invalid for ${grader}` };
+    if (r.confidence < MATCH_MIN_CONF) {
+      return { ...base, status: "review", reason: `read ${got} but only ${r.confidence.toFixed(2)} confident` };
+    }
+    return { ...base, status: "match", reason: "any cert accepted; recorded" };
+  }
+
   if (got !== exp) {
     if (r.confidence >= MISMATCH_MIN_CONF) {
-      return { ...base, status: "mismatch", reason: `read ${base.read}, order says ${base.expected}` };
+      return { ...base, status: "mismatch", reason: `read ${base.read}, ${says} ${base.expected}` };
     }
     return { ...base, status: "review", reason: `read ${base.read} but only ${r.confidence.toFixed(2)} confident` };
   }

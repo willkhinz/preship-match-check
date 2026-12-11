@@ -1,6 +1,6 @@
 # Eval report
 
-Rule version 1. Match/mismatch confidence threshold 0.85. 616 images read, 0 reader errors.
+Rule version 2. Match/mismatch confidence threshold 0.85. 616 images read, 0 reader errors.
 
 Real and synthetic results are never pooled. Synthetic labels are rendered in fonts and layouts the pipeline was developed against, so they flatter it; the real set is the number to quote, and it is small.
 

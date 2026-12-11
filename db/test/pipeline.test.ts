@@ -28,15 +28,19 @@ beforeAll(async () => {
 afterAll(async () => { await t.drop(); rmSync(storage, { recursive: true, force: true }); });
 
 /** An order for the 1881-S NGC MS 64 Morgan, optionally with a wrong catalog year. */
-async function orderWithPhotos(sellerId: string, catalogYear: number) {
+async function orderWithPhotos(sellerId: string, catalogYear: number, cert: string | null = '1536203042') {
   const cat = (await pool.query(
     "insert into catalog_items (name, metal, year, mint_mark, denomination) values ('Morgan Dollar', 'silver', $1, 'S', '$1') returning id",
     [catalogYear])).rows[0].id;
   const order = (await pool.query(
     `insert into sell_orders (seller_id, catalog_item_id, expected_grader, expected_grade, expected_cert, price_cents)
-     values ($1, $2, 'NGC', 'MS 64', '1536203042', 10500) returning id`, [sellerId, cat])).rows[0].id;
+     values ($1, $2, 'NGC', 'MS 64', $3, 10500) returning id`, [sellerId, cat, cert])).rows[0].id;
+  return { order, scan: await scanWithPhotos(order, "pre_ship", sellerId) };
+}
+
+async function scanWithPhotos(order: string, stage: "pre_ship" | "intake", userId: string): Promise<string> {
   const scan = (await pool.query(
-    "insert into scans (order_id, stage, captured_by) values ($1, 'pre_ship', $2) returning id", [order, sellerId])).rows[0].id;
+    "insert into scans (order_id, stage, captured_by) values ($1, $2, $3) returning id", [order, stage, userId])).rows[0].id;
 
   const bytes = readFileSync(PHOTO);
   const sha = sha256Hex(bytes);                      // hashed server-side, never trusted from the client
@@ -48,7 +52,7 @@ async function orderWithPhotos(sellerId: string, catalogYear: number) {
       [scan, role, `sha256/${sha}`, sha]);
   }
   await enqueue(pool, "read", { scanId: scan });
-  return { order, scan };
+  return scan;
 }
 
 function runWorkers() {
@@ -92,5 +96,20 @@ describe("end to end on a real NGC photo", () => {
     expect(year.reason).toContain("1881");
     expect((await pool.query("select status from sell_orders where id = $1", [order])).rows[0].status).toBe("draft");
     await expect(sealOrder(pool, { orderId: order, actorId: seller })).rejects.toMatchObject({ code: "not_checked" });
+  }, 180_000);
+
+  it("an order with no cert records the one sealed, and intake is checked against it", async () => {
+    const seller = await seedUser(pool, "seller");
+    const { order } = await orderWithPhotos(seller, 1881, null);
+    runWorkers();
+    const packet = await sealOrder(pool, { orderId: order, actorId: seller });
+    expect(packet.manifest.order.cert).toBeNull();
+
+    const intake = await scanWithPhotos(order, "intake", await seedUser(pool, "intake"));
+    runWorkers();
+    const mr = (await pool.query("select verdict, field_results from match_results where scan_id = $1", [intake])).rows[0];
+    expect(mr.verdict).toBe("match");
+    expect((mr.field_results as { field: string }[]).find((f) => f.field === "cert"))
+      .toMatchObject({ expected: "1536203042", read: "1536203042" });
   }, 180_000);
 });

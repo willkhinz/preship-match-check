@@ -3,7 +3,7 @@ import QRCode from "qrcode";
 import Link from "next/link";
 import { use, useEffect, useState } from "react";
 
-interface P { qr_token: string; manifest_sha256: string; sealed_at: string; flagged: boolean; status: string; expected_grader: string; expected_grade: string; expected_cert: string; name: string }
+interface P { qr_token: string; manifest_sha256: string; sealed_at: string; flagged: boolean; status: string; expected_grader: string; expected_grade: string; expected_cert: string | null; name: string }
 
 export default function Slip({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
@@ -32,7 +32,7 @@ export default function Slip({ params }: { params: Promise<{ id: string }> }) {
         <dl className="mt-4 space-y-1 text-sm">
           <div className="flex justify-between"><dt>Coin</dt><dd className="font-medium">{p.name}</dd></div>
           <div className="flex justify-between"><dt>Slab</dt><dd className="font-mono">{p.expected_grader} {p.expected_grade}</dd></div>
-          <div className="flex justify-between"><dt>Cert</dt><dd className="font-mono">{p.expected_cert}</dd></div>
+          <div className="flex justify-between"><dt>Cert</dt><dd className="font-mono">{p.expected_cert ?? "not recorded"}</dd></div>
           <div className="flex justify-between"><dt>Sealed</dt><dd>{new Date(p.sealed_at).toLocaleString()}</dd></div>
         </dl>
         {/* eslint-disable-next-line @next/next/no-img-element */}

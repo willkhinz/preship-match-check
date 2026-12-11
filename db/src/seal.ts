@@ -19,7 +19,7 @@ export class SealError extends Error {
 export interface Manifest {
   version: 1;
   order: {
-    id: string; sellerId: string; grader: string; grade: string; cert: string;
+    id: string; sellerId: string; grader: string; grade: string; cert: string | null;
     catalog: { name: string; year: number; mintMark: string; denomination: string };
   };
   scan: { id: string; stage: "pre_ship" };

@@ -5,9 +5,9 @@ import Capture from "@/components/Capture";
 import { FieldTable, QualityHints, VerdictBanner, useScan } from "@/components/ScanResult";
 
 interface Ev {
-  order: { id: string; status: string; expected_grader: string; expected_grade: string; expected_cert: string; name: string };
+  order: { id: string; status: string; expected_grader: string; expected_grade: string; expected_cert: string | null; name: string };
   intakeScans: { id: string; status: string; verdict: string | null }[];
-  packet: { manifest: { scan: { id: string }; verdict: { verdict: string }; flaggedForReview: boolean; images: { role: string; sha256: string; storedSha256: string | null }[] }; manifestSha256: string; sealedAt: string; verified: boolean };
+  packet: { manifest: { scan: { id: string }; verdict: { verdict: string; fieldResults: { field: string; status: string; read: string | null }[] }; flaggedForReview: boolean; images: { role: string; sha256: string; storedSha256: string | null }[] }; manifestSha256: string; sealedAt: string; verified: boolean };
 }
 
 export default function Compare({ params }: { params: Promise<{ token: string }> }) {
@@ -43,7 +43,7 @@ export default function Compare({ params }: { params: Promise<{ token: string }>
     <div className="space-y-6">
       <div className="flex items-center gap-3"><Link href="/intake" className="text-sm underline">← Queue</Link><h1 className="text-2xl font-semibold">{order.name}</h1><span className="rounded-full bg-stone-200 px-2 py-0.5 text-xs dark:bg-stone-800">{order.status}</span></div>
       <div className="grid gap-4 rounded-xl border border-stone-200 p-4 text-sm dark:border-stone-800 sm:grid-cols-3">
-        <div><div className="text-stone-500">Order says</div><div className="font-mono">{order.expected_grader} {order.expected_grade} · {order.expected_cert}</div></div>
+        <div><div className="text-stone-500">Order says</div><div className="font-mono">{order.expected_grader} {order.expected_grade} · {order.expected_cert ?? `any cert (sealed: ${packet.manifest.verdict.fieldResults.find((f) => f.field === "cert" && f.status === "match")?.read ?? "not recorded"})`}</div></div>
         <div><div className="text-stone-500">Seller&apos;s pre-ship verdict</div><div className="font-medium">{packet.manifest.verdict.verdict}{packet.manifest.flaggedForReview && " (flagged)"}</div></div>
         <div><div className="text-stone-500">Evidence seal</div><div className={packet.verified ? "text-emerald-700" : "font-semibold text-red-700"}>{packet.verified ? "hash verified" : "HASH DOES NOT VERIFY"}</div><div className="break-all font-mono text-[10px] text-stone-500">{packet.manifestSha256}</div></div>
       </div>
